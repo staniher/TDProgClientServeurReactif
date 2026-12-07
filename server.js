@@ -57,7 +57,7 @@ const SQL_MATCH =`
 	JOIN equipes e ON e.id = m.equipe_ext`;
 
 async function matchComplet(id){
-	const match = await get(SQL_MATCH + 'WHERE m.id =?', [id]);
+	const match = await get(SQL_MATCH + ' WHERE m.id =?', [id]);
 	if(!match) return null;
 	match.evenements = await all(
 		'SELECT * FROM evenements WHERE match id = ? ORDER BY id ASC', [id]
