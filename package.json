@@ -1,0 +1,14 @@
+{
+	"name":"uac-match-direct",
+	"version":"1.0.0",
+	"description":"TD2 - Match",
+	"main":"server.js",
+	"scripts":{
+		"start":"node server.js"
+	},
+	"dependencies":{
+		"express":"^4.21.2",
+		"socket.io":"^4.8.1",
+		"sqlite3":"^5.1.7"
+	}
+}

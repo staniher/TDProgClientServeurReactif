@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>UAC Score en direct</title>
+	<link rel="stylesheet" type="text/css" href="/css/style.css">
+</head>
+<body>
+	<header class="entete">
+		<div class="logo">UAC<span>Score en direct</span></div>
+		<div class="spectateurs" id="spectateurs">0 connecté</div>
+	</header>
+	<nav class="onglets">
+		<button class="onglet actif" data-vue="matchs">Matchs</button>
+		<button class="onglet" data-vue="classement">Classements</button>
+	</nav>
+	<main class="contenu">
+		<section id="vue-matchs" class="vue">
+			<div class="colonnes">
+				<div id="liste-matchs" class="liste"></div>
+				<div id="detail" class="detail vide">Choisir un match pour voir le detail.</div>
+			</div>
+		</section>
+		<section id="vue-classement" class="vue cachee">
+			<div class="carte">
+				<h2>Classement du championnat inter-facultaire</h2>
+				<table class="classement">
+					<thead>
+						<tr><th>#</th><th>Equipe</th><th>J</th><th>G</th><th>N</th><th>P</th><th>BP</th><th>BC</th><th>Diff</th><th>Pts</th></tr>
+					</thead>
+					<tbody id="corps-classement"></tbody>
+				</table>
+				<p class="legende"> J joués . G gagnés . N nuls . P perdus . BP buts pour . BC buts contre . Diff Différence des points . Pts les points pour l'équipe</p>
+			</div>
+		</section>
+	</main>
+	<script src="/socket.io/socket.io.js"></script>
+	<script src="/js/commun.js"></script>
+	<script src="/js/public.js"></script>
+</body>
+</html>

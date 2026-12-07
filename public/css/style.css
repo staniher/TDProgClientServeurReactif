@@ -1,0 +1,89 @@
+/* =====================================================================
+   style.css : apparence des deux pages (inspirée des cartes de score Google)
+   ===================================================================== */
+
+* { box-sizing: border-box; }                                    /* les tailles incluent les bordures : plus simple à calculer */
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f1f3f4; color: #202124; } /* fond gris clair, texte presque noir */
+
+.entete { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #0b2a5b; color: #fff; } /* bandeau bleu marine */
+.logo { font-size: 20px; font-weight: bold; }                    /* "UAC" en gras */
+.logo span { font-weight: normal; opacity: .85; }                /* sous-titre plus léger */
+.spectateurs, .lien-public { font-size: 13px; color: #cfe0ff; }  /* petit texte clair à droite */
+
+.onglets { display: flex; gap: 8px; padding: 0 24px; background: #fff; border-bottom: 1px solid #dadce0; } /* barre d'onglets blanche */
+.onglet { border: 0; background: none; padding: 14px 12px; font-size: 15px; cursor: pointer; color: #5f6368; border-bottom: 3px solid transparent; } /* onglet inactif */
+.onglet.actif { color: #1a73e8; border-bottom-color: #1a73e8; font-weight: bold; } /* onglet actif souligné en bleu */
+
+.contenu { max-width: 1100px; margin: 24px auto; padding: 0 16px; } /* contenu centré, largeur max 1100 px */
+.colonnes { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; } /* 2 colonnes : liste | détail */
+@media (max-width: 800px) { .colonnes { grid-template-columns: 1fr; } } /* sur téléphone : une seule colonne */
+.cachee { display: none !important; }                            /* cache un élément */
+
+.carte { background: #fff; border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.12); margin-bottom: 16px; } /* cadre blanc arrondi */
+.etroite { max-width: 380px; margin: 60px auto; }                /* cadre de connexion étroit et centré */
+.vide { color: #5f6368; text-align: center; padding: 40px 20px; background: #fff; border-radius: 12px; } /* message "rien à afficher" */
+h2 { font-size: 18px; margin: 0 0 14px; }                        /* titres de cadres */
+.groupe { font-size: 13px; text-transform: uppercase; color: #5f6368; margin: 18px 4px 8px; letter-spacing: .5px; } /* titres "En direct", "À venir"... */
+
+.liste { display: flex; flex-direction: column; gap: 8px; }      /* cartes de match empilées */
+.carte-match { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid #dadce0; border-radius: 10px; padding: 10px 14px; cursor: pointer; font: inherit; } /* carte cliquable */
+.carte-match:hover { border-color: #1a73e8; }                    /* survol : bordure bleue */
+.carte-match.choisie { border: 2px solid #1a73e8; }              /* match ouvert : bordure épaisse */
+.carte-match.flash { animation: flash 3s; }                      /* effet quand le match vient de changer */
+@keyframes flash { from { background: #fff4c2; } to { background: #fff; } } /* passe du jaune au blanc */
+.carte-match.compacte div:first-child { font-weight: bold; font-size: 16px; } /* liste admin : score en gras */
+.ligne { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; } /* une équipe + son score */
+.score { font-size: 18px; font-weight: bold; min-width: 24px; text-align: right; } /* score dans la liste */
+
+.equipe { display: flex; align-items: center; gap: 10px; }       /* pastille + nom */
+.pastille { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: bold; flex-shrink: 0; } /* rond coloré avec le sigle */
+.nom-equipe { font-size: 14px; }                                 /* nom de l'équipe */
+
+.etat { font-size: 13px; color: #5f6368; margin-top: 4px; }      /* statut gris (heure, terminé) */
+.etat.direct { color: #d93025; font-weight: bold; }              /* statut en direct : rouge */
+.etat.direct::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #d93025; margin-right: 6px; animation: pulse 1.2s infinite; } /* point rouge qui clignote */
+@keyframes pulse { 50% { opacity: .2; } }                        /* le point devient transparent à mi-parcours */
+
+.infos { font-size: 13px; color: #5f6368; text-align: center; margin-bottom: 12px; } /* lieu et date du match */
+.tableau-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; } /* équipe | score | équipe */
+.cote { display: flex; justify-content: center; }                /* équipes centrées dans leur côté */
+.cote .equipe { flex-direction: column; text-align: center; }    /* pastille au-dessus du nom */
+.cote .pastille { width: 56px; height: 56px; font-size: 15px; }  /* grosse pastille */
+.centre { text-align: center; }                                  /* score centré */
+.gros-score { font-size: 44px; font-weight: bold; letter-spacing: 2px; } /* grand score "2 - 1" */
+.buteurs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px; color: #3c4043; margin: 14px 0; text-align: center; } /* buteurs sous chaque équipe */
+
+.titre-chrono { font-size: 14px; color: #5f6368; border-top: 1px solid #e8eaed; padding-top: 14px; } /* titre "Déroulé du match" */
+.chronologie { list-style: none; padding: 0; margin: 0; }        /* liste sans puces */
+.ev { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f1f3f4; font-size: 14px; } /* une ligne d'événement */
+.minute { width: 40px; color: #5f6368; text-align: right; font-weight: bold; } /* la minute */
+.icone { width: 14px; height: 14px; border-radius: 50%; background: #9aa0a6; flex-shrink: 0; } /* icône par défaut : rond gris */
+.ev-BUT .icone { background: #1e8e3e; }                          /* but : rond vert */
+.ev-BUT .texte { font-weight: bold; }                            /* but : texte en gras */
+.ev-CARTON_JAUNE .icone { background: #fbbc04; border-radius: 2px; width: 10px; } /* carton jaune : petit rectangle jaune */
+.ev-CARTON_ROUGE .icone { background: #d93025; border-radius: 2px; width: 10px; } /* carton rouge : petit rectangle rouge */
+.calme { color: #5f6368; padding: 10px 0; }                      /* message "pas encore commencé" */
+
+table.classement { width: 100%; border-collapse: collapse; font-size: 14px; } /* tableau du classement */
+.classement th, .classement td { padding: 10px 8px; border-bottom: 1px solid #e8eaed; text-align: center; } /* cellules */
+.classement th:nth-child(2), .classement td:nth-child(2) { text-align: left; } /* colonne "Équipe" alignée à gauche */
+.classement .points { font-weight: bold; }                       /* points en gras */
+.legende { font-size: 12px; color: #5f6368; margin-top: 12px; }  /* légende sous le tableau */
+
+.formulaire { display: flex; flex-direction: column; gap: 10px; } /* champs de formulaire empilés */
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #3c4043; } /* libellé au-dessus du champ */
+input, select { padding: 9px 10px; border: 1px solid #dadce0; border-radius: 8px; font-size: 14px; font-family: inherit; } /* champs arrondis */
+input[type=color] { padding: 2px; height: 38px; }                /* sélecteur de couleur */
+.bouton { padding: 10px 14px; border: 1px solid #dadce0; border-radius: 8px; background: #fff; cursor: pointer; font-size: 14px; font-family: inherit; } /* bouton de base */
+.bouton.principal { background: #1a73e8; border-color: #1a73e8; color: #fff; font-weight: bold; } /* bouton principal bleu */
+.bouton.large { width: 100%; margin: 14px 0; font-size: 16px; padding: 14px; } /* gros bouton "étape suivante" */
+.bouton.but { background: #1e8e3e; border-color: #1e8e3e; color: #fff; } /* bouton But vert */
+.bouton.jaune { background: #fbbc04; border-color: #fbbc04; }    /* bouton carton jaune */
+.bouton.rouge { background: #d93025; border-color: #d93025; color: #fff; } /* bouton carton rouge */
+.bouton.discret { width: 100%; margin: 6px 0 14px; color: #5f6368; } /* bouton d'annulation */
+.grille-saisie { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } /* deux colonnes de saisie (une par équipe) */
+.col-saisie { display: flex; flex-direction: column; gap: 8px; } /* champ joueur + 3 boutons empilés */
+.col-saisie h3 { margin: 0; text-align: center; }                /* sigle de l'équipe */
+.message { text-align: center; font-weight: bold; min-height: 20px; } /* zone de message */
+.erreur { color: #d93025; }                                      /* message d'erreur rouge */
+.succes { color: #1e8e3e; }                                      /* message de succès vert */

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>UAC Score - Table de marque</title>
+	<link rel="stylesheet" type="text/css" href="/css/style.css">
+</head>
+<body>
+	<header class="entete">
+		<div class="logo">UAC<span>Table de marque</span></div>
+		<a class="lien-public" href="/" target="_blank">Voir la page publique</a>	
+	</header>
+	<main class="contenu">
+		<section id="connexion" class="carte etroite">
+			<h2>Accès réservé</h2>
+			<p>Entrer le code de la table de marque</p>
+			<form id="form-code">
+				<input type="password" id="code" placeholder="Code administrateur" required>
+				<button type="submit" class="bouton principal">Entrer</button>
+			</form>
+			<p id="erreur-code" class="erreur"></p>
+		</section>
+		<section id="tableau-bord" class="cachee">
+			<div class="colonnes">
+				<div>
+					<div class="carte">
+						<h2>Programmer un match</h2>
+						<form id="form-match" class="formulaire">
+							<label>Equipe à domicile <select id="dom" required></select></label>
+							<label>Equipe exterieure <select id="ext" required></select></label>
+							<label>Lieu <input id="lieu" value="Terrain de l'UAC"></label>
+							<label>Date et heure<input id="date" type="datetime-local" required></label>
+							<button type="submit" class="bouton principal">Programmer</button>
+						</form>
+					</div>
+					<div class="carte">
+						<h2>Ajouter une equipe</h2>
+						<form id="form-equipe" class="formulaire">
+							<label>Nom<input id="nom-equipe" placeholder="ex. M1 RSI" required></label>
+							<label>Sigle<input id="sigle" maxlength="8" placeholder="ex. M1RSI" required></label>
+							<label>Couleur<input id="couleur" type="color" value="#1d4e89"></label>
+							<button type="submit" class="bouton">Ajouter</button>
+						</form>
+					</div>
+					<div class="carte">
+						<h2>Matchs</h2>
+						<div id="liste-admin" class="liste"></div>
+					</div>
+				</div>
+				<div id="pilotage" class="detail vide">Choisis un match à gauche pour piloter</div>
+			</div>
+			<p id="message" class="message"></p>
+		</section>
+	</main>
+	<script src="/socket.io/socket.io.js"></script>
+	<script src="/js/commun.js"></script>
+	<script src="/js/admin.js"></script>
+</body>
+</html>

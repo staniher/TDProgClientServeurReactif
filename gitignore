@@ -1,0 +1,14 @@
+# Dépendances (Render les réinstalle avec npm install)
+node_modules/
+
+# Base de données SQLite (créée automatiquement au lancement)
+uac_score.db
+*.db-journal
+
+# Fichiers d'environnement et journaux
+.env
+npm-debug.log*
+
+# Fichiers système
+.DS_Store
+Thumbs.db
