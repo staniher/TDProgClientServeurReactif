@@ -1,6 +1,7 @@
 {
 	"name":"uac-match-direct",
 	"version":"1.0.0",
+	"engines":{"node":"26.13.1"},
 	"description":"TD2 - Match",
 	"main":"server.js",
 	"scripts":{
