@@ -1,6 +1,7 @@
 const path = require('path');
 const sqlite3 = require('sqlite3').verbose();
-const fichier=path.join(__dirname, 'uac_score.db');
+const fichier = process.env.DB_PATH || path.join(__dirname, 'uac_score.db');
+
 const db=new sqlite3.Database(fichier);
 
 function run(sql, params=[]){
